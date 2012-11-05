@@ -23,15 +23,15 @@ In the documentation below '''$account''' refers to any value found in the '''ed
 
 == General Options ==
 
-; edda.accounts
+=== edda.accounts ===
 
 Edda can be configured to poll collections for any number of (comma separated) accounts.  Per account configuration options are available below.  The default is unset.
 
-; edda.region
+=== edda.region ===
 
 This sets the region for the collections that Edda will be polling.  For AWS this setting will determine which [http://docs.amazonwebservices.com/general/latest/gr/rande.html AWS Endpoint] Edda communicates with.  The default is unset.
 
-; edda.$account.region
+=== edda.$account.region ===
 
 See [[Configuration#wiki-eddaregion|edda.region]]. If multiple accounts are being used then you can set the region per account.  This could be useful it you intend to poll multiple regions from a since Edda instance. For example if <code>edda.accounts=prod.us-east-1,prod.eu-west-1</code> then you would want to set the region specifically for each account as:
  edda.prod.us-east-1.region=us-east-1
@@ -39,7 +39,7 @@ See [[Configuration#wiki-eddaregion|edda.region]]. If multiple accounts are bein
 
 == AWS Options ==
 
-; === edda.aws.accessKey ===
+=== edda.aws.accessKey ===
 
 The access key for AWS account.  If unset Edda will attempt to access the AWS Account using [http://docs.amazonwebservices.com/AWSJavaSDK/latest/javadoc/com/amazonaws/auth/DefaultAWSCredentialsProviderChain.html the Default AWS Credential Provider Chain].
 
