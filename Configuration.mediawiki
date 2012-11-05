@@ -2,11 +2,30 @@
 
 Edda Configuration is done via an edda.properties file located at the server root.  The file name and location can be overridden with the system property '''-Dedda.properties='''''file-path''. [https://github.com/Netflix/edda/blob/master/src/main/resources/edda.properties Here] is the document under source control with the defaults listed.
 
+In the documentation below '''$account''' refers to any value found in the '''edda.accounts''' property.  If '''edda.accounts''' is unset then the configuration options without $account are relevent and configuration options like '''edda.$accounts.setting''' will be read as '''edda.setting'''. 
+
+'''$collectionName''' refers to any of the collections that Edda currently crawls:
+ aws.addresses
+ aws.autoScalingGroups
+ aws.buckets
+ aws.images
+ aws.instances
+ aws.launchConfigurations
+ aws.loadBalancers
+ aws.securityGroups
+ aws.snapshots
+ aws.tags
+ aws.volumes
+ group.autoScalingGroups
+ view.instances
+ view.loadBalancerInstances
+ view.simpleQueues
+
 == General Options ==
 
 === edda.accounts ===
 
-Edda can be configured to poll collections for any number of (comma separated) accounts.  Per account configuration options are available below.  If '''edda.accounts''' is unset or empty then the configuration options without $account are relevent and configuration options like '''edda.$accounts.setting''' will be read as '''edda.setting'''.  The default is unset.
+Edda can be configured to poll collections for any number of (comma separated) accounts.  Per account configuration options are available below.  The default is unset.
 
 === edda.region ===
 
