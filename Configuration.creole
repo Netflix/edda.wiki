@@ -1,3 +1,5 @@
+<<TableOfContents(2)>>
+
 = Configuration =
 
 Edda Configuration is done via an edda.properties file located at the server root.  The file name and location can be overridden with the system property '''-Dedda.properties='''''file-path''. [https://github.com/Netflix/edda/blob/master/src/main/resources/edda.properties Here] is the document under source control with the defaults listed.
