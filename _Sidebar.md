@@ -2,4 +2,5 @@
 * [[Quick Start Guide]]
 * [[Configuration]]
 * [[REST]]
+* [[Performance]]
 * [[Support]]
