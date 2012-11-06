@@ -85,7 +85,7 @@ See [[Configuration#wiki-eddacollectionrefresh|edda.collection.refresh]].  If yo
 
 === edda.collection.jitter.enabled ===
 
-This boolean value is used to ease the load on your data store upon startup.  The default value is '''true'''.  The jitter cases the initial load of the collection to be staggered randomly over a time period of '''2 x edda.collection.cache.refresh'''.  You might want to set this to '''false'''
+This boolean value is used to ease the load on your data store upon startup.  The default value is '''false'''.  The jitter cases the initial load of the collection to be staggered randomly over a time period of '''2 x edda.collection.cache.refresh'''.  You might want to set this to '''true'''
 for development or if you collections are small enough that the data store has no problem loading them all simultaneously.
 
 === edda.collection.$account.enabled ===
