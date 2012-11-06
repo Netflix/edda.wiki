@@ -41,7 +41,7 @@
  
 == Download and Start MongoDB ==
 
-; Pick Your MongoDB Distribution
+Pick Your MongoDB Distribution
 
 * OSX 64bit: <code>http://fastdl.mongodb.org/osx/mongodb-osx-x86_64-2.2.1.tgz</code>
 * Linux 32bit: <code>http://fastdl.mongodb.org/linux/mongodb-linux-i686-2.2.1.tgz</code>
