@@ -41,12 +41,12 @@
  
 == Download and Start MongoDB ==
 
-; Pick Your Mongo Distribution
+; Pick Your MongoDB Distribution
 
-* OSX 64bit: http://fastdl.mongodb.org/osx/mongodb-osx-x86_64-2.2.1.tgz
-* Linux 32bit: http://fastdl.mongodb.org/linux/mongodb-linux-i686-2.2.1.tgz
-* Linux 64bit: http://fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.2.1.tgz
-* Solaris 64bit: http://fastdl.mongodb.org/sunos5/mongodb-sunos5-x86_64-2.2.1.tgz
+* OSX 64bit: <code>http://fastdl.mongodb.org/osx/mongodb-osx-x86_64-2.2.1.tgz</code>
+* Linux 32bit: <code>http://fastdl.mongodb.org/linux/mongodb-linux-i686-2.2.1.tgz</code>
+* Linux 64bit: <code>http://fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.2.1.tgz</code>
+* Solaris 64bit: <code>http://fastdl.mongodb.org/sunos5/mongodb-sunos5-x86_64-2.2.1.tgz</code>
 
 The following examples will demonstrate installing and running on a Mac OSX system, however the instructions should hold for other Unix systems.  Windows should work, but the utilities will be different.
 
