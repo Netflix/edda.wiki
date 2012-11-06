@@ -390,40 +390,40 @@ Example:
 '''_since''' is the start of a time range.  If '''[[REST#wiki-_untilltms_timestampgt|_until]]''' is not also specified, then the time range ends at "now".  When '''_since''' is added to a request it will show you the most recent revision of all resources have were valid at some point in that time range.  Note that _since does '''not''' show you documents "modified since", it will show any document that was valid during the timeframe, even it that document had no revisions during the timeframe.  If you want to see only documents that were modified, use '''[[REST#wiki-_updated|_updated]]''' along with '''_since'''.  If you want to see all the documents alive in a timeframe, then use '''[[REST#wiki-_all|_all]]''' with '''_since''', otherwise it will only show you the most recent document found for each resource.
 
  # ease some of the typing ...
- $ export EP=http://localhost:8080/edda/api/v2
+ $ export EDDA=http://localhost:8080/edda/api/v2
  
  # show the instance that has an EIP:
- $ curl "$EP/view/instances;publicIpAddress=1.2.3.4"
+ $ curl "$EDDA/view/instances;publicIpAddress=1.2.3.4"
  ["i-0123456789"]
  
  # show all instances that have ever had an EIP:
- $ curl "$EP/view/instances;publicIpAddress=1.2.3.4;_since=0"
+ $ curl "$EDDA/view/instances;publicIpAddress=1.2.3.4;_since=0"
  ["i-0123456789","i-012345678a","i-012345678b","i-012345678c","i-012345678d","i-012345678e","i-012345678f"]
  
  # show all instances that have had an EIP since June 10th:
- $ curl "$EP/view/instances;publicIpAddress=1.2.3.4;_since=1339286400000"
+ $ curl "$EDDA/view/instances;publicIpAddress=1.2.3.4;_since=1339286400000"
  ["i-0123456789","i-012345678a","i-012345678b","i-012345678c"]
  
  # show all instances that had an EIP from June 10th to June 15th:
- $ curl "$EP/view/instances;publicIpAddress=1.2.3.4;_since=1339286400000;_until=1339718400000"
+ $ curl "$EDDA/view/instances;publicIpAddress=1.2.3.4;_since=1339286400000;_until=1339718400000"
  ["i-0123456789","i-012345678a"]
  
  # see all revisions that had an EIP from June 10th to June 15th (and select only id, and stime):
- $ curl "$EP/view/instances;data.publicIpAddress=1.2.3.4;_since=1339286400000;_until=1339718400000;_all;_meta:(stime,id)"
+ $ curl "$EDDA/view/instances;data.publicIpAddress=1.2.3.4;_since=1339286400000;_until=1339718400000;_all;_meta:(stime,id)"
  [{"id":"i-0123456789","stime":1339369368409},{"id":"i-012345678a","stime":1339369097371}]
  
  # see list of all instances that changed on Jun 11th between 10:00 and 10:01 am:
- $ curl "$EP/view/instances;_since=1339408800000;_until=1339408860000;_updated"
+ $ curl "$EDDA/view/instances;_since=1339408800000;_until=1339408860000;_updated"
  ["i-0123456789","i-012345678a"]
  
  # you can use jshon to turn that list into something processable by the shell:
- $ curl "$EP/view/instances;_since=1339408800000;_until=1339408860000;_updated" | jshon -a -u
+ $ curl "$EDDA/view/instances;_since=1339408800000;_until=1339408860000;_updated" | jshon -a -u
  i-0123456789
  i-012345678a
  
  # and a quick loop will show you all the changes:
- $ curl "$EP/view/instances;_since=1339408800000;_until=1339408860000;_updated" | jshon -a -u | while read instance; do \
-        curl "$EP/view/instances/$instance;_since=1339408800000;_until=1339408860000;_all;_diff=2"; \
+ $ curl "$EDDA/view/instances;_since=1339408800000;_until=1339408860000;_updated" | jshon -a -u | while read instance; do \
+        curl "$EDDA/view/instances/$instance;_since=1339408800000;_until=1339408860000;_all;_diff=2"; \
    done
  --- /edda/api/v2/view/instances/i-0123456789;_pp;_at=1339408680879
  +++ /edda/api/v2/view/instances/i-0123456789;_pp;_at=1339408800881
