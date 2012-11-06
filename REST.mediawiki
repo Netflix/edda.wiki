@@ -142,7 +142,7 @@ For example you can use Field Selectors and *_all* to see all the state changes 
    ...
  ]
 
-=== _at=<ms timestamp> ===
+=== _at=&lt;ms timestamp&gt; ===
 
 You can use *_at* to view a document as it appeared in the past.  If a document has changed (asg has new instances, instance has had eip attached) or is no longer valid (instance was terminated) then you can use *_at* to see the document as it was in the past.  If you query for a document that is no longer valid you will get a 410 GONE error when fetched, and you can use *_at* to find the last seen copy:
 
@@ -173,7 +173,7 @@ You can use *_at* to view a document as it appeared in the past.  If a document 
    ...
  })
 
-=== _diff[=<context>] ===
+=== _diff[=&lt;context&gt;] ===
 
 *_diff* can be used to get a unified diff when several revisions of a document are found.  This is typically used with *_all* and/or *_since* and maybe with *_until* and/or *_limit*.
 
@@ -241,15 +241,15 @@ To see the diffs in the last 4 revisions of an instance:
 By default when you do an INDEX GET (ie a GET on a resource group without a resource id) you only get the resource names.  If you want to see the entire resource specify the *_expand* Modifier:
  # INDEX GET:
  $ curl 'http://localhost:8080/edda/api/v2/view/instances;_limit=2;_pp'
- [
+ [ 
    "i-0123456789",
    "i-0123456780"
  ]
 
  # expanded ...
  $ curl 'http://localhost:8080/edda/api/v2/view/instances;_limit=2;_pp;_expand'
- [
-   {
+ [ 
+   { 
      "launchTime" : "2012-07-04T01:12:29.0Z",
      "architecture" : "x86_64",
      "hypervisor" : "xen",
@@ -259,8 +259,8 @@ By default when you do an INDEX GET (ie a GET on a resource group without a reso
    ...
  ]
 
-=== _limit=<num> ===
-Any time a list is returned, you can restrict the quantity returned with *_limit=<num>*.  It is frequently used with *_all* to see the last <num> revisions of a document.  See the usage in *_diff* to see and effective use case.
+=== _limit=&lt;num&gt; ===
+Any time a list is returned, you can restrict the quantity returned with *_limit=&lt;num&gt;*.  It is frequently used with *_all* to see the last &lt;num&gt; revisions of a document.  See the usage in *_diff* to see and effective use case.
 
 === _live ===
 This option should rarely be used.  Edda is built on top of a MongoDB datastore, but there is some in memory caching in the application servers.  There is a possibility for the caches to be out of sync for brief period of time (cache is refreshed every 60s).  If variation in the GET responses cannot be tollerated, then you can use *_live* to direct the queries directly to the MongoDB datastore.
@@ -280,7 +280,6 @@ Edda collects some metadata for the documents it stores.  If you use the *_meta*
 *Note* when using *_meta* with Select Matrix Arguments or Field Selectors the document root changes and you will need to modify paramaters names to match (ie add "data." prefix when you want to filter results with *_meta* and Select Matrix Arguments).  Here are some examples using _meta:
 
  # find all instances that have ever had an IP and print the instance ids and the tags:
-
  $ curl 'http://localhost:8080/edda/api/v2/view/instances;publicIpAddress=1.2.3.4;_pp;_since=0;_expand:(instanceId,tags)';
  [
    {
@@ -366,12 +365,10 @@ time format.
 Example:
 
  # no pretty-print:
-
  $ curl "http://localhost:8080/edda/api/v2/aws/volumes/vol-0123456789"
  {"attachments":[],"volumeId":"vol-0123456789","size":4,"tags":[{"key":"owner","value":"cbennett"}],"state":"available","availabilityZone":"us-east-1d","snapshotId":"snap-0123456789","createTime":1324427568000}
 
  # pretty-print:
-
  $ curl "http://localhost:8080/edda/api/v2/aws/volumes/vol-0123456789;_pp"
  {
    "attachments" : [ ],
@@ -389,44 +386,38 @@ Example:
    "createTime" : "2011-12-21T00:32:48.0Z"
  }
 
-=== _since=<ms timestamp> ===
+=== _since=&lt;ms timestamp&gt; ===
 
 *_since* is the start of a time range.  If *_until* is not also specified, then the time range ends at "now".  When *_since* is added to a request it will show you the most recent revision of all resources have were valid at some point in that time range.  Note that _since does *not* show you documents "modified since", it will show any document that was valid during the timeframe, even it that document had no revisions during the timeframe.  If you want to see only documents that were modified, use *_updated* along with *_since*.  If you want to see all the documents alive in a timeframe, then use *_all* with *_since*, otherwise it will only show you the most recent document found for each resource.
 
  # show the instance that has an EIP:
-
  $ curl "http://localhost:8080/edda/api/v2/view/instances;publicIpAddress=1.2.3.4"
  ["i-0123456789"]
 
  # show all instances that have ever had an EIP:
-
  $ curl "http://localhost:8080/edda/api/v2/view/instances;publicIpAddress=1.2.3.4;_since=0"
  ["i-0123456789","i-012345678a","i-012345678b","i-012345678c","i-012345678d","i-012345678e","i-012345678f"]
 
  # show all instances that have had an EIP since June 10th:
-
  $ curl "http://localhost:8080/edda/api/v2/view/instances;publicIpAddress=1.2.3.4;_since=1339286400000"
  ["i-0123456789","i-012345678a","i-012345678b","i-012345678c"]
 
  # show all instances that had an EIP from June 10th to June 15th:
-
  $ curl "http://localhost:8080/edda/api/v2/view/instances;publicIpAddress=1.2.3.4;_since=1339286400000;_until=1339718400000"
  ["i-0123456789","i-012345678a"]
 
  # see all revisions that had an EIP from June 10th to June 15th (and select only id, and stime):
-
  $ curl "http://localhost:8080/edda/api/v2/view/instances;data.publicIpAddress=1.2.3.4;_since=1339286400000;_until=1339718400000;_all;_meta:(stime,id)"
  [{"id":"i-0123456789","stime":1339369368409},{"id":"i-012345678a","stime":1339369097371}]
 
+ # easy some of the typing ...
  $ export EP=http://localhost:8080/edda/api/v2/
 
  # see list of all instances that changed on Jun 11th between 10:00 and 10:01 am:
-
  $ curl "$EP/view/instances;_since=1339408800000;_until=1339408860000;_updated"
  ["i-0123456789","i-012345678a"]
 
  # you can use jshon to turn that list into something processable by the shell:
-
  $ curl "$EP/view/instances;_since=1339408800000;_until=1339408860000;_updated" | jshon -a -u
  i-0123456789
  i-012345678a
@@ -444,7 +435,7 @@ Example:
     "rootDeviceType" : "ebs",
     "networkInterfaces" : [ ],
  @@ -22,19 +21,9 @@
-    "keyName" : "nf-test-keypair-a",
+    "keyName" : "keypair",
     "state" : {
  -    "name" : "shutting-down",
  -    "code" : 32
@@ -488,10 +479,10 @@ Example:
  +      "value" : "app2-v123"
  +    }
  +  ],
-    "keyName" : "nf-test-keypair-a",
+    "keyName" : "keypair",
     "state" : {
 
-=== _until=<ms timestamp> ===
+=== _until=&lt;ms timestamp&gt; ===
 This is the end of a time range started by *_since*.  See the above documentation of *_since* for examples.
 
 === _updated ===
