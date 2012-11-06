@@ -90,14 +90,14 @@ In a different shell you can start playing with the [[REST]] APIs on your runnin
 
 Find out how many instances you have:
 
- $ export EP=http://localhost:8080/edda/api/v2
+ $ export EDDA=http://localhost:8080/edda/api/v2
  
- $ curl $EP/view/instances
+ $ curl $EDDA/view/instances
  ["i-0123456789","i-012345678a","i-012345678b",...]
  
 Make the output easier to read with the pretty-printer:
 
- $ curl "$EP/view/instances;_pp"
+ $ curl "$EDDA/view/instances;_pp"
  [
    "i-0123456789",
    "i-012345678a",
@@ -107,12 +107,12 @@ Make the output easier to read with the pretty-printer:
  
 Find an instance with a known publicIpAddress:
 
- $ curl "$EP/view/instances;publicIpAddress=1.2.3.4"
+ $ curl "$EDDA/view/instances;publicIpAddress=1.2.3.4"
  ["i-012345678a"]
  
 See the details of that instance:
 
- $ curl "$EP/view/instances/i-012345678a;_pp"
+ $ curl "$EDDA/view/instances/i-012345678a;_pp"
  {
    "amiLaunchIndex": 0,
    "architecture": "x86_64",
@@ -163,7 +163,7 @@ See the details of that instance:
 
 Use Field Selectors to pull out the instance state and privateIpAddress:
 
- $ curl "$EP/view/instances/i-012345678a;_pp:(state:(name),privateIpAddress)"
+ $ curl "$EDDA/view/instances/i-012345678a;_pp:(state:(name),privateIpAddress)"
  {
     "privateIpAddress": "10.10.10.1",
     "state": {
