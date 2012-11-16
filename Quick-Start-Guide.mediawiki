@@ -1,3 +1,14 @@
+== Set AWS Environment Variables ==
+
+ $ export AWS_ACCESS_KEY_ID=yourAccessKey
+ $ export AWS_SECRET_KEY=yourSecretKey
+ 
+'''Note''': You can find your account key and secret key on your AWS accounts [https://portal.aws.amazon.com/gp/aws/securityCredentials Security Credentials] page.
+
+The default PermGen size is too small for gradle with scala most of the time
+so increase the PermGen size with this:
+ $ export JAVA_OPTS="-XX:MaxPermSize=256M"
+
 == Build Edda with Gradle ==
 
  $ git clone git@github.com:Netflix/edda.git
@@ -9,7 +20,7 @@
  Resolving deltas: 100% (772/772), done.
  
  $ cd edda
- 
+
  $ ./gradlew build
  Download https://github.com/Netflix-Skunkworks/build-repo/raw/master/releases/gradle-release/gradle-release/1.0-SNAPSHOT/gradle-release-1.0-SNAPSHOT.jar
  :compileJava UP-TO-DATE
@@ -63,13 +74,6 @@ The distribution for OSX is about 60M.
 https://github.com/Netflix/edda/wiki
  $ mkdir ./mongo-data
  $ nohup mongodb-*/bin/mongod --dbpath=./mongo-data >mongod.log 2>&1 &
-
-== Set AWS Environment Variables ==
-
- $ export AWS_ACCESS_KEY_ID=yourAccessKey
- $ export AWS_SECRET_KEY=yourSecretKey
- 
-'''Note''': You can find your account key and secret key on your AWS accounts [https://portal.aws.amazon.com/gp/aws/securityCredentials Security Credentials] page.
 
 == Configure Edda ==
 
