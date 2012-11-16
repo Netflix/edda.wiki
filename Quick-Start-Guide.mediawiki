@@ -6,8 +6,8 @@
 '''Note''': You can find your account key and secret key on your AWS accounts [https://portal.aws.amazon.com/gp/aws/securityCredentials Security Credentials] page.
 
 The default PermGen size is too small for gradle with scala most of the time
-so increase the PermGen size with this:
- $ export JAVA_OPTS="-XX:MaxPermSize=256M"
+also Edda stores all the AWS resources in memory so it can consume more memory that is typically allocated to Java, so increase the PermGen size and memory limits with this:
+ $ export JAVA_OPTS="-XX:MaxPermSize=256M -Xmx1g"
 
 == Build Edda with Gradle ==
 
