@@ -932,6 +932,45 @@ GET /edda/api/v2/aws/instances/r-0123456789
    }
  }
  
+=== /aws/scalingPolicies ===
+
+; GET index
+
+ GET /edda/api/v2/aws/scalingPolicies
+ 
+ HTTP/1.1 200 OK
+ Content-Type: application/json
+ 
+ [
+   "policy1-123",
+   "policy2-123",
+   ...
+ ]
+
+; GET single resource
+
+ GET /edda/api/v2/aws/scalingPolicies/policy1-123
+ 
+ HTTP/1.1 200 OK
+ Content-Type: application/json
+ 
+ {
+   "adjustmentType" : "ChangeInCapacity",
+   "alarms" : [
+     {
+       "alarmARN" : "arn:aws:cloudwatch:us-east-1:149510111645:alarm:alarm1-123",
+       "alarmName" : "alarm1-123",
+       "class" : "com.amazonaws.services.autoscaling.model.Alarm"
+     }
+   ],
+   "autoScalingGroupName" : "app1-v001",
+   "class" : "com.amazonaws.services.autoscaling.model.ScalingPolicy",
+   "cooldown" : 600,
+   "minAdjustmentStep" : null,
+   "policyARN" : "arn:aws:autoscaling:us-east-1:149510111645:scalingPolicy:37b331e1-cf66-45bb-9fda-fffe27401451:autoScalingGroupName/app1-v001:policyName/policy1-123",
+   "policyName" : "policy1-123",
+   "scalingAdjustment" : 75
+ }
 
 === /aws/securityGroups ===
 
@@ -1125,220 +1164,4 @@ GET /edda/api/v2/aws/instances/r-0123456789
 
 == /group ==
 
-These collections are special and quite different, they primarly deal with group memberships (ie instances are members of auto scaling groups).  There is no corresponding AWS API that contains all details.  Also we do not store complete history for these apis.  New document revision are generated for history any time the membership changes, not when a particular member changes.  If an instance change IP address, it will be captured and stored to the data store, however you cannot find out what the previous IP addres was with this api, for that you would need to use [[REST#wiki-viewinstances|/view/instances]].  Basic interesting details about each member are caputured and store, but for more information about the members you will need to use the particular member apis.
-
-An additional key added for each member is '''slot'''.  Slots are arbitrary numbers ranging from 0 to the size of the group.  The slot numbers are assigned to members as soon as they appear, and the slot ID will never change for a member.  When membership changes (ie old instance dies, new instance becomes member) then the old slot id will be reassigned to the new member.  This mechanism is primarly used within Netflix for our Monitoring systems so they can efficient shard the massive amounts of metric data they collect for each instance.
-
-When using time range Modifier Matrix Arguments the historical members will be merged into a single resource and the "end" time will be set to the last time the group saw the member.
-
-=== /group/autoScalingGroups ===
-
-; GET index
-
- GET /edda/api/v2/group/autoScalingGroups
- 
- HTTP/1.1 200 OK
- Content-Type: application/json
- 
- [
-   "app1-v123",
-   "app2-v345",
-   ...
- ]
- 
-
-; GET single resource
-
- GET /edda/api/v2/group/autoScalingGroups/app1-v123
- 
- HTTP/1.1 200 OK
- Content-Type: application/json
- 
- {
-   "desiredCapacity": 1,
-   "end": null,
-   "instances": [
-     {
-       "availabilityZone": "us-east-1c",
-       "end": null,
-       "imageId": "ami-0123456789",
-       "instanceId": "i-0123456789",
-       "instanceType": "m2.4xlarge",
-       "launchTime": 1351968460000,
-       "lifecycleState": "InService",
-       "platform": null,
-       "privateIpAddress": "10.10.10.1",
-       "publicDnsName": "ec2-1-2-3-4.compute-1.amazonaws.com",
-       "publicIpAddress": "1.2.3.4",
-       "slot": 0,
-       "start": 1351968460000
-     }
-   ],
-   "launchConfigurationName": "app1-20121103114731",
-   "loadBalancerNames": [
-     "app1"
-   ],
-   "maxSize": 1,
-   "minSize": 1,
-   "name": "app1-v123",
-   "start": 1351968453255
- }
- 
-== /view ==
-
-The view APIs represent aspects of other APIs, to make the data more usable and accessable.  /view/instances is the common one, since /aws/instances really returns the "reservation" concept as from the EC2 APIs.  Since the indivitual instance data is generally more useful for us, we pull apart the /aws/instances document and store the instance details seperated in a /view api. The /view/simpleQueues api likewise does not correspond to a single AWS API, it is a merge of multiple API calls to make the data more useful.
-
-=== /view/instances ===
-
-The documents from this API are derived from the /aws/instances API, but split out to be individually accessible.
-
-; GET index
-
- GET /edda/api/v2/view/instances
- 
- HTTP/1.1 200 OK
- Content-Type: application/json
- 
- [
-   "i-0123456789",
-   "i-012345678a",
-   ...
- ]
- 
-
-; GET single resource
-
- GET /edda/api/v2/view/instances/i-0123456789
- 
- HTTP/1.1 200 OK
- Content-Type: application/json
- 
- {
-   "amiLaunchIndex": 0,
-   "architecture": "x86_64",
-   "blockDeviceMappings": [],
-   "clientToken": "",
-   "imageId": "ami-0123456789",
-   "instanceId": "i-0123456789",
-   "instanceLifecycle": null,
-   "instanceType": "m1.xlarge",
-   "kernelId": "aki-0123456789",
-   "keyName": "keypair",
-   "launchTime": 1276882740000,
-   "license": null,
-   "monitoring": {
-     "state": "enabled"
-   },
-   "placement": {
-     "availabilityZone": "us-east-1a",
-     "groupName": "",
-     "tenancy": "default"
-   },
-   "platform": null,
-   "privateDnsName": "domU-AA-BB-CC-DD-EE-FF.compute-1.internal",
-   "privateIpAddress": "10.10.10.1",
-   "productCodes": [],
-   "publicDnsName": "ec2-1-2-3-4.compute-1.amazonaws.com",
-   "publicIpAddress": "1.2.3.4",
-   "ramdiskId": "ari-0123456789",
-   "rootDeviceName": null,
-   "rootDeviceType": "instance-store",
-   "securityGroups": [{
-     "groupId": "sg-0123456789",
-     "groupName": "corp"
-   }],
-   "sourceDestCheck": null,
-   "spotInstanceRequestId": null,
-   "state": {
-     "code": 16,
-     "name": "running"
-   },
-   "stateReason": null,
-   "stateTransitionReason": "",
-   "subnetId": null,
-   "tags": [],
-   "virtualizationType": "paravirtual",
-   "vpcId": null
- }
- 
-
-=== /view/loadBalancerInstances ===
-
-The documents from this API do not directly correspond to any AWS API but is generated based on several AWS API calls.
-
-; GET index
-
- GET /edda/api/v2/view/loadBalancerInstances
- 
- HTTP/1.1 200 OK
- Content-Type: application/json
- 
- [
-   "app1",
-   "app2",
-   ...
- ]
- 
-
-; GET single resource
-
- GET /edda/api/v2/view/loadBalancerInstances/app1
- 
- HTTP/1.1 200 OK
- Content-Type: application/json
- 
- {
-   "instances": [{
-     "description": "N/A",
-     "instanceId": "i-0123456789",
-     "reasonCode": "N/A",
-     "state": "InService"
-   }],
-   "name": "app1"
- }
- 
-=== /view/simpleQueues ===
-
-The documents from this API do not directly correspond to any AWS API but is generated based on several AWS API calls.
-
-; GET index
-
- GET /edda/api/v2/view/simpleQueues
- 
- HTTP/1.1 200 OK
- Content-Type: application/json
- 
- [
-   "app1_queue",
-   "app2_queue",
-   ...
- ]
- 
-
-; GET single resource
-
-'''Note''' the Approximate* attributes are changing constantly, so Edda will not generate document revisions every time
-the values of an Approximate* key changes.  However a change to any other attribute will generate a new document revision.
-
- GET /edda/api/v2/view/simpleQueues/app1_queue
- 
- HTTP/1.1 200 OK
- Content-Type: application/json
- 
- {
-   "attributes" : {
-     "ApproximateNumberOfMessages" : "245",
-     "ApproximateNumberOfMessagesDelayed" : "0",
-     "ApproximateNumberOfMessagesNotVisible" : "8648",
-     "CreatedTimestamp" : "1343149082",
-     "DelaySeconds" : "0",
-     "LastModifiedTimestamp" : "1348348404",
-     "MaximumMessageSize" : "65536",
-     "MessageRetentionPeriod" : "345600",
-     "QueueArn" : "arn:aws:sqs:us-east-1:149510111645:app1_queue",
-     "VisibilityTimeout" : "30"
-   },
-   "name" : "app1_queue",
-   "url" : "https://sqs.us-east-1.amazonaws.com/149510111645/app1_queue"
- }
- 
+These collections are special and quite different, they primarly deal with group memberships (ie instances are members of auto scaling groups).  There is no corresponding AWS API that contains all details.  Also we do not store complete history for these apis.  New document revision are generated for history any time the membership changes, not when a particular member changes.  If an instance change IP address, it will be captured and stored to the 
