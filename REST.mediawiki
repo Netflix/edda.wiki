@@ -546,6 +546,63 @@ All APIs under /aws return the raw (JSON serialized) resources as the Amazon AWS
      "publicIp": "1.2.3.4"
  }
  
+=== /aws/alarms ===
+
+; GET index
+
+List all know CloudWatch alarms
+
+ GET /edda/api/v2/aws/alarms
+ 
+ HTTP/1.1 200 OK
+ Content-Type: application/json
+ 
+ [
+   "alarm1-123",
+   "alarm2-123",
+   ...
+ ]
+
+; GET single resource
+
+ GET /edda/api/v2/aws/alarms/alarm1-123
+ 
+ HTTP/1.1 200 OK
+ Content-Type: application/json
+ 
+ {
+   "OKActions" : [ ],
+   "actionsEnabled" : true,
+   "alarmActions" : [
+     "arn:aws:autoscaling:us-east-1:149510111645:scalingPolicy:a64c80de-f984-4525-ac28-aee7c76d80f4:autoScalingGroupName/app1-v001:policyName/alarm1-123"
+   ],
+   "alarmArn" : "arn:aws:cloudwatch:us-east-1:149510111645:alarm:alarm1-123",
+   "alarmConfigurationUpdatedTimestamp" : "2012-12-17T22:53:02.5Z",
+   "alarmDescription" : null,
+   "alarmName" : "alarm1-123",
+   "class" : "com.amazonaws.services.cloudwatch.model.MetricAlarm",
+   "comparisonOperator" : "GreaterThanOrEqualToThreshold",
+   "dimensions" : [
+     {
+       "class" : "com.amazonaws.services.cloudwatch.model.Dimension",
+       "name" : "AutoScalingGroupName",
+       "value" : "app1-v001"
+     }
+   ],
+   "evaluationPeriods" : 5,
+   "insufficientDataActions" : [ ],
+   "metricName" : "RequestStats_-all-requests-_NumCompleted",
+   "namespace" : NS",
+   "period" : 60,
+   "stateReason" : "Threshold Crossed: 1 datapoint (238.35) was not greater than or equal to the threshold (715.0).",
+   "stateReasonData" : "{\"version\":\"1.0\",\"queryDate\":\"2012-12-25T02:45:51.395+0000\",\"startDate\":\"2012-12-25T02:44:00.000+0000\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[238.35],\"threshold\":715.0}",
+   "stateUpdatedTimestamp" : "2012-12-25T02:45:51.4Z",
+   "stateValue" : "OK",
+   "statistic" : "Average",
+   "threshold" : 715.0,
+   "unit" : null
+ }
+
 === /aws/autoScalingGroups ===
 
 ; GET index
