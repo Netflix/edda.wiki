@@ -6,12 +6,15 @@ In the documentation below '''$account''' refers to any value found in the '''ed
 
 '''$collectionName''' refers to any of the collections that Edda currently crawls:
  aws.addresses
+ aws.alarms
  aws.autoScalingGroups
  aws.buckets
  aws.images
  aws.instances
  aws.launchConfigurations
  aws.loadBalancers
+ aws.reservedInstances
+ aws.scalingPolicies
  aws.securityGroups
  aws.snapshots
  aws.tags
