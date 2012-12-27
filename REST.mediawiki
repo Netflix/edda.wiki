@@ -577,7 +577,7 @@ List all know CloudWatch alarms
      "arn:aws:autoscaling:us-east-1:149510111645:scalingPolicy:a64c80de-f984-4525-ac28-aee7c76d80f4:autoScalingGroupName/app1-v001:policyName/alarm1-123"
    ],
    "alarmArn" : "arn:aws:cloudwatch:us-east-1:149510111645:alarm:alarm1-123",
-   "alarmConfigurationUpdatedTimestamp" : "2012-12-17T22:53:02.5Z",
+   "alarmConfigurationUpdatedTimestamp" : 1355784782532,
    "alarmDescription" : null,
    "alarmName" : "alarm1-123",
    "class" : "com.amazonaws.services.cloudwatch.model.MetricAlarm",
@@ -930,6 +930,53 @@ GET /edda/api/v2/aws/instances/r-0123456789
      "groupName": "amazon-elb-sg",
      "ownerAlias": "amazon-elb"
    }
+ }
+
+=== /aws/reservedInstances ===
+
+; GET index
+
+ GET /edda/api/v2/aws/reservedInstances
+ 
+ HTTP/1.1 200 OK
+ Content-Type: application/json
+ 
+ [
+   "7f531792-07a5-45c4-ab51-c2f465a2d49d",
+   "98a01ae6-9ac4-45de-80b5-b107f6800568",
+   ...
+ ]
+
+; GET single resource
+
+ GET /edda/api/v2/aws/reservedInstances/7f531792-07a5-45c4-ab51-c2f465a2d49d
+ 
+ HTTP/1.1 200 OK
+ Content-Type: application/json
+ 
+  {
+   "availabilityZone" : "us-east-1e",
+   "class" : "com.amazonaws.services.ec2.model.ReservedInstances",
+   "currencyCode" : "USD",
+   "duration" : 30672000,
+   "fixedPrice" : 0.0,
+   "instanceCount" : 79,
+   "instanceTenancy" : "default",
+   "instanceType" : "m1.xlarge",
+   "offeringType" : "Heavy Utilization",
+   "productDescription" : "Linux/UNIX",
+   "recurringCharges" : [
+     {
+       "amount" : 0.061,
+       "class" : "com.amazonaws.services.ec2.model.RecurringCharge",
+       "frequency" : "Hourly"
+     }
+   ],
+   "reservedInstancesId" : "7f531792-07a5-45c4-ab51-c2f465a2d49d",
+   "start" : 1354320000000,
+   "state" : "active",
+   "tags" : [ ],
+   "usagePrice" : 0.0
  }
  
 === /aws/scalingPolicies ===
