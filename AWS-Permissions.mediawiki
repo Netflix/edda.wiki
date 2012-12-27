@@ -1,0 +1,33 @@
+== AWS Permissions ==
+
+These are currently the IAM permissions required for your AWS account:
+
+=== EC2 ===
+* ec2:DescribeAddresses 
+* ec2:DescribeImages 
+* ec2:DescribeInstances 
+* ec2:DescribeReservedInstances
+* ec2:DescribeSecurityGroups 
+* ec2:DescribeSnapshots 
+* ec2:DescribeTags 
+* ec2:DescribeVolumes 
+
+=== AutoScaling ===
+* autoscaling:DescribeAutoScalingGroups 
+* autoscaling:DescribeLaunchConfigurations 
+* autoscaling:DescribePolicies
+
+=== CloudWatch ===
+* cloudwatch:DescribeAlarms
+
+=== ElasticLoadBalancing (ELB) ===
+* elasticloadbalancing:DescribeLoadBalancers
+* elasticloadbalancing:DescribeInstanceHealth 
+
+
+=== S3 ===
+* s3:ListBucket 
+
+=== SQS ===
+* sqs:ListQueues 
+* sqs:GetQueueAttributes 
