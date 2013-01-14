@@ -71,7 +71,7 @@ The distribution for OSX is about 60M.
  $ tar xzf mongodb.tgz
  
 ; Start MongoDB
-https://github.com/Netflix/edda/wiki
+
  $ mkdir ./mongo-data
  $ nohup mongodb-*/bin/mongod --dbpath=./mongo-data >mongod.log 2>&1 &
 
