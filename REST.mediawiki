@@ -979,6 +979,45 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "usagePrice" : 0.0
  }
  
+=== /aws/scalingPolicies ===
+
+; GET index
+
+ GET /edda/api/v2/aws/scalingPolicies
+ 
+ HTTP/1.1 200 OK
+ Content-Type: application/json
+ 
+ [
+   "policy1-123",
+   "policy2-123",
+   ...
+ ]
+
+; GET single resource
+
+ GET /edda/api/v2/aws/scalingPolicies/policy1-123
+ 
+ HTTP/1.1 200 OK
+ Content-Type: application/json
+ 
+ {
+   "adjustmentType" : "ChangeInCapacity",
+   "alarms" : [
+     {
+       "alarmARN" : "arn:aws:cloudwatch:us-east-1:149510111645:alarm:alarm1-123",
+       "alarmName" : "alarm1-123",
+       "class" : "com.amazonaws.services.autoscaling.model.Alarm"
+     }
+   ],
+   "autoScalingGroupName" : "app1-v001",
+   "class" : "com.amazonaws.services.autoscaling.model.ScalingPolicy",
+   "cooldown" : 600,
+   "minAdjustmentStep" : null,
+   "policyARN" : "arn:aws:autoscaling:us-east-1:149510111645:scalingPolicy:37b331e1-cf66-45bb-9fda-fffe27401451:autoScalingGroupName/app1-v001:policyName/policy1-123",
+   "policyName" : "policy1-123",
+   "scalingAdjustment" : 75
+ }
 
 === /aws/securityGroups ===
 
