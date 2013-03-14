@@ -3,4 +3,5 @@
 * [[Configuration]]
 * [[AWS Permissions]]
 * [[REST]]
+* [[Resiliency]]
 * [[Support]]
