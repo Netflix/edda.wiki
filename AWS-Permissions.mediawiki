@@ -45,6 +45,9 @@ These are currently the IAM permissions required for your AWS account:
 * iam:ListAccessKeys
 * iam:ListUserPolicies
 
+=== RDS ===
+* rds:DescribeDBInstances
+
 == Example Policy ==
 
   {
@@ -76,7 +79,8 @@ These are currently the IAM permissions required for your AWS account:
               "route53:ListHostedZones",
               "route53:ListResourceRecordSets",
               "sqs:GetQueueAttributes",
-              "sqs:ListQueues"
+              "sqs:ListQueues",
+              "rds:DescribeDBInstances",
           ],
           "Effect": "Allow",
           "Resource": "*"
