@@ -89,7 +89,7 @@ The defaults should work for most simple cases.  If your primary AWS region is n
  $ ./gradlew jettyRun
  ...
 ```
-You should see Edda Start up and start processing all the resources under your AWS account for the region you specified.  The output will be pretty verbose, it will log for each new record it sees, each record that is no longer active, and it will log unified diff output for all changes that are detected.  The first time Edda is run it can take several minutes to insert all of the AWS resources info MongoDB, depending on how many resources you have.
+You should see Edda Start up and start processing all the resources under your AWS account for the region you specified.  The output will be pretty verbose, it will log for each new record it sees, each record that is no longer active, and it will log unified diff output for all changes that are detected.  The first time Edda is run it can take several minutes to insert all of the AWS resources into MongoDB, depending on how many resources you have.
 
 In a different shell you can start playing with the [[REST]] APIs on your running Edda server.  Gradle starts a Jetty server on http://localhost:8080 and uses a server root of /edda for this application.  
 
