@@ -80,7 +80,7 @@ These are currently the IAM permissions required for your AWS account:
               "route53:ListResourceRecordSets",
               "sqs:GetQueueAttributes",
               "sqs:ListQueues",
-              "rds:DescribeDBInstances",
+              "rds:DescribeDBInstances"
           ],
           "Effect": "Allow",
           "Resource": "*"
