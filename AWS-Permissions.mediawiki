@@ -25,7 +25,8 @@ These are currently the IAM permissions required for your AWS account:
 * elasticloadbalancing:DescribeInstanceHealth 
 
 === S3 ===
-* s3:ListBucket 
+* s3:ListBucket
+* s3:ListAllMyBuckets 
 
 === SQS ===
 * sqs:ListQueues 
@@ -76,6 +77,7 @@ These are currently the IAM permissions required for your AWS account:
               "iam:ListUsers",
               "iam:ListVirtualMFADevices",
               "s3:ListBucket",
+              "s3:ListAllMyBuckets",
               "route53:ListHostedZones",
               "route53:ListResourceRecordSets",
               "sqs:GetQueueAttributes",
