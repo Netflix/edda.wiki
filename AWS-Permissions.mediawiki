@@ -51,7 +51,8 @@ These are currently the IAM permissions required for your AWS account:
 
 == Example Policy ==
 
-  {
+```
+{
       "Statement": [{
           "Action": [
               "autoscaling:DescribeAutoScalingGroups",
@@ -88,3 +89,4 @@ These are currently the IAM permissions required for your AWS account:
           "Resource": "*"
       }]
   }
+```
