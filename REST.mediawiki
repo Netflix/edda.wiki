@@ -701,6 +701,8 @@ List all known ASG names
 
 === /aws/iamVirtualMFADevices ===
 
+=== /aws/images ===
+
 ; GET index
 
  GET /edda/api/v2/aws/images
