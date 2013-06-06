@@ -691,7 +691,15 @@ List all known ASG names
    }
  }
  
-=== /aws/images ===
+=== /aws/databases ===
+
+=== /aws/iamGroups ===
+
+=== /aws/iamRoles ===
+
+=== /aws/iamUsers ===
+
+=== /aws/iamVirtualMFADevices ===
 
 ; GET index
 
