@@ -491,10 +491,13 @@ This will change the behavior from showing any valid documents in a time range t
 == Field Selectors ==
 [https://developer.linkedin.com/documents/field-selectors Field-Select] can be used to restrict the data returned, and use matrix arguments to filter the data returned in cases where the resource id is not available or desired.  
 
-Field Selectors syntax must always go at the end of the URI, it follows the form of: {{:(key,key:(subkey,subkey))}}
+Field Selectors syntax must always go at the end of the URI, it follows the form of: <code>:(key,key:(subkey,subkey))</code>
 
 Here is an example that filters an AutoScalingGroup to only show the ASG name, instanceIds, and health status:
- $ curl 'http://localhost:8080/edda/api/v2/aws/autoScalingGroups/edda-v123;_pp:(autoScalingGroupName,instances:(instanceId,lifecycleState))'
+```shell
+curl 'http://localhost:8080/edda/api/v2/aws/autoScalingGroups/edda-v123;_pp:(autoScalingGroupName,instances:(instanceId,lifecycleState))'
+```
+```json
  { 
    "autoScalingGroupName" : "edda-v123",
    "instances" : [
@@ -512,6 +515,7 @@ Here is an example that filters an AutoScalingGroup to only show the ASG name, i
      }
    ]
  }
+```
  
 =  Collection APIs =
 
