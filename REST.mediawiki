@@ -526,7 +526,7 @@ All APIs under /aws return the raw (JSON serialized) resources as the Amazon AWS
 === /aws/addresses ===
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/addresses
  
  HTTP/1.1 200 OK
@@ -537,9 +537,10 @@ All APIs under /aws return the raw (JSON serialized) resources as the Amazon AWS
    "1.2.3.5",
      ...
  ]
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/addresses/1.2.3.4
   
  HTTP/1.1 200 OK
@@ -549,13 +550,14 @@ All APIs under /aws return the raw (JSON serialized) resources as the Amazon AWS
      "instanceId": "i-0123456789",
      "publicIp": "1.2.3.4"
  }
+```
  
 === /aws/alarms ===
 
 ; GET index
 
 List all know CloudWatch alarms
-
+```
  GET /edda/api/v2/aws/alarms
  
  HTTP/1.1 200 OK
@@ -566,9 +568,10 @@ List all know CloudWatch alarms
    "alarm2-123",
    ...
  ]
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/alarms/alarm1-123
  
  HTTP/1.1 200 OK
@@ -606,13 +609,14 @@ List all know CloudWatch alarms
    "threshold" : 715.0,
    "unit" : null
  }
+```
 
 === /aws/autoScalingGroups ===
 
 ; GET index
 
 List all known ASG names
-
+```
  GET /edda/api/v2/aws/autoScalingGroups
  
  HTTP/1.1 200 OK
@@ -623,9 +627,10 @@ List all known ASG names
    "app2-v345",
    ...
  ]
+```
  
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/autoScaleGroups/app1-v123
  
  HTTP/1.1 200 OK
@@ -663,11 +668,12 @@ List all known ASG names
    "suspendedProcesses": [],
    "vpczoneIdentifier": null
  }
+```
 
 === /aws/buckets ===
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/buckets
  
  HTTP/1.1 200 OK
@@ -678,9 +684,10 @@ List all known ASG names
    "BUCKET2",
    ...
  ]
+```
  
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/buckets/BUCKET1
  
  HTTP/1.1 200 OK
@@ -694,6 +701,7 @@ List all known ASG names
      "id": "373f1efb6fbc413399015915fae2691417ff3558ed674b5fb73363899b29447a"
    }
  }
+```
  
 === /aws/databases ===
 
@@ -708,7 +716,7 @@ List all known ASG names
 === /aws/images ===
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/images
  
  HTTP/1.1 200 OK
@@ -719,10 +727,10 @@ List all known ASG names
    "aki-012345678a",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/images/aki-0123456789
  
  HTTP/1.1 200 OK
@@ -750,14 +758,14 @@ List all known ASG names
    "tags": [],
    "virtualizationType": "paravirtual"
  }
- 
+```
 
 === /aws/instances ===
 
 '''NOTE''' this api is really about Instance Reservations,  if you want to work with a specific instance you probably want the [[REST#wiki-viewinstances|/view/instances]] api.
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/instances
  
  HTTP/1.1 200 OK
@@ -768,10 +776,10 @@ List all known ASG names
    "r-012345678a",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
 GET /edda/api/v2/aws/instances/r-0123456789
 
  HTTP/1.1 200 OK
@@ -836,13 +844,13 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "requesterId": "2345678923456",
    "reservationId": "r-0123456789"
  }
- 
+```
 
 
 === /aws/launchConfigurations ===
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/launchConfigurations
  
  HTTP/1.1 200 OK
@@ -853,10 +861,10 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "app1-20110713095458",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/launchConfigurations/app1-20110712112559
  
  HTTP/1.1 200 OK
@@ -881,14 +889,14 @@ GET /edda/api/v2/aws/instances/r-0123456789
    ],
    "userData": "&lt;base 64 encoded blob&gt;"
  }
- 
+```
 
 === /aws/loadBalancers ===
 
 '''NOTE''' to find information about instances behind a load balancer, please see the [#/view/loadBalancerInstances] api
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/loadBalancers
  
  HTTP/1.1 200 OK
@@ -899,10 +907,10 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "app2",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/loadBalacers/app1
  
  HTTP/1.1 200 OK
@@ -945,11 +953,12 @@ GET /edda/api/v2/aws/instances/r-0123456789
      "ownerAlias": "amazon-elb"
    }
  }
+```
 
 === /aws/reservedInstances ===
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/reservedInstances
  
  HTTP/1.1 200 OK
@@ -960,9 +969,10 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "98a01ae6-9ac4-45de-80b5-b107f6800568",
    ...
  ]
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/reservedInstances/7f531792-07a5-45c4-ab51-c2f465a2d49d
  
  HTTP/1.1 200 OK
@@ -992,11 +1002,12 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "tags" : [ ],
    "usagePrice" : 0.0
  }
+```
  
 === /aws/scalingPolicies ===
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/scalingPolicies
  
  HTTP/1.1 200 OK
@@ -1007,9 +1018,10 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "policy2-123",
    ...
  ]
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/scalingPolicies/policy1-123
  
  HTTP/1.1 200 OK
@@ -1032,11 +1044,12 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "policyName" : "policy1-123",
    "scalingAdjustment" : 75
  }
+```
 
 === /aws/securityGroups ===
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/securityGroups
  
  HTTP/1.1 200 OK
@@ -1047,10 +1060,10 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "sg-012345678a",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/securityGroups/sg-0123456789
  
  HTTP/1.1 200 OK
@@ -1104,10 +1117,11 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "tags": [],
    "vpcId": null
  }
+```
  
 === /aws/snapshots ===
 ; GET index
-
+```
  GET /edda/api/v2/aws/snapshots
  
  HTTP/1.1 200 OK
@@ -1118,10 +1132,10 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "snap-012345678a",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/snapshots/snap-0123456789
  
  HTTP/1.1 200 OK
@@ -1139,14 +1153,14 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "volumeId": "vol-0123456789",
    "volumeSize": 500
  }
- 
+```
 
 === /aws/tags ===
 
 '''Note''' the tags api is a bit special.  There are no primary keys for tags, there is a uniq tuple of the tag name, the resource id and the resource type.
 
 ; GET all tags for a specific resource using Matrix Arguments
-
+```
  GET /edda/api/v2/aws/tags;_expand=1;resourceId=snap-0123456789;resourceType=snapshot:(key,value)
  
  HTTP/1.1 200 OK
@@ -1186,12 +1200,12 @@ GET /edda/api/v2/aws/instances/r-0123456789
      "value": "MASTER"
    }
  ]
- 
+```
 
 === /aws/volumes ===
 
 ; GET index
-
+```
  GET /edda/api/v2/aws/volumes
  
  HTTP/1.1 200 OK
@@ -1202,10 +1216,10 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "vol-012345678a",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/aws/volumes/vol-0123456789
  
  HTTP/1.1 200 OK
@@ -1221,7 +1235,7 @@ GET /edda/api/v2/aws/instances/r-0123456789
    "tags": [],
    "volumeId": "vol-0123456789"
  }
- 
+```
 
 == /group ==
 
@@ -1234,7 +1248,7 @@ When using time range Modifier Matrix Arguments the historical members will be m
 === /group/autoScalingGroups ===
 
 ; GET index
-
+```
  GET /edda/api/v2/group/autoScalingGroups
  
  HTTP/1.1 200 OK
@@ -1245,10 +1259,10 @@ When using time range Modifier Matrix Arguments the historical members will be m
    "app2-v345",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/group/autoScalingGroups/app1-v123
  
  HTTP/1.1 200 OK
@@ -1283,6 +1297,7 @@ When using time range Modifier Matrix Arguments the historical members will be m
    "name": "app1-v123",
    "start": 1351968453255
  }
+```
  
 == /view ==
 
@@ -1293,7 +1308,7 @@ The view APIs represent aspects of other APIs, to make the data more usable and 
 The documents from this API are derived from the /aws/instances API, but split out to be individually accessible.
 
 ; GET index
-
+```
  GET /edda/api/v2/view/instances
  
  HTTP/1.1 200 OK
@@ -1304,10 +1319,10 @@ The documents from this API are derived from the /aws/instances API, but split o
    "i-012345678a",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/view/instances/i-0123456789
  
  HTTP/1.1 200 OK
@@ -1360,14 +1375,14 @@ The documents from this API are derived from the /aws/instances API, but split o
    "virtualizationType": "paravirtual",
    "vpcId": null
  }
- 
+```
 
 === /view/loadBalancerInstances ===
 
 The documents from this API do not directly correspond to any AWS API but is generated based on several AWS API calls.
 
 ; GET index
-
+```
  GET /edda/api/v2/view/loadBalancerInstances
  
  HTTP/1.1 200 OK
@@ -1378,10 +1393,10 @@ The documents from this API do not directly correspond to any AWS API but is gen
    "app2",
    ...
  ]
- 
+```
 
 ; GET single resource
-
+```
  GET /edda/api/v2/view/loadBalancerInstances/app1
  
  HTTP/1.1 200 OK
@@ -1396,13 +1411,14 @@ The documents from this API do not directly correspond to any AWS API but is gen
    }],
    "name": "app1"
  }
+```
  
 === /view/simpleQueues ===
 
 The documents from this API do not directly correspond to any AWS API but is generated based on several AWS API calls.
 
 ; GET index
-
+```
  GET /edda/api/v2/view/simpleQueues
  
  HTTP/1.1 200 OK
@@ -1413,13 +1429,14 @@ The documents from this API do not directly correspond to any AWS API but is gen
    "app2_queue",
    ...
  ]
- 
+```
 
 ; GET single resource
 
 '''Note''' the Approximate* attributes are changing constantly, so Edda will not generate document revisions every time
 the values of an Approximate* key changes.  However a change to any other attribute will generate a new document revision.
 
+```
  GET /edda/api/v2/view/simpleQueues/app1_queue
  
  HTTP/1.1 200 OK
@@ -1441,4 +1458,4 @@ the values of an Approximate* key changes.  However a change to any other attrib
    "name" : "app1_queue",
    "url" : "https://sqs.us-east-1.amazonaws.com/149510111645/app1_queue"
  }
- 
+```
