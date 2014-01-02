@@ -911,7 +911,7 @@ GET /edda/api/v2/aws/instances/r-0123456789
 
 ; GET single resource
 ```
- GET /edda/api/v2/aws/loadBalacers/app1
+ GET /edda/api/v2/aws/loadBalancers/app1
  
  HTTP/1.1 200 OK
  Content-Type: application/json
