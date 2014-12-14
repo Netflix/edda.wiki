@@ -19,8 +19,7 @@ sudo docker exec -it edda bash
 The minimal `edda.properties` template looks like this:
 
 ```
-dda.region=us-east-1
-log4j.category.com.netflix.edda=DEBUG
+edda.region=us-east-1
 
 edda.aws.accessKey=yourAccessKey
 edda.aws.secretKey=yourSecretKey
@@ -31,7 +30,6 @@ edda.collection.jitter.enabled=false
 edda.collection.refresh=120000
 
 edda.bean.argPattern=[^a-zA-Z0-9_]
-# edda.crawler.aws.suppressTags=myTag
 
 edda.datastore.class=IGNORE
 edda.elector.class=com.netflix.edda.aws.DynamoDBElector
