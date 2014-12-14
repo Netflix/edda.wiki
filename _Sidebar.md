@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Quick Start Guide]]
+* [[Docker Start Guide]]
 * [[Configuration]]
 * [[AWS Permissions]]
 * [[REST]]
