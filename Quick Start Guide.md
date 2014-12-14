@@ -1,16 +1,24 @@
-== Set AWS Environment Variables ==
+# Configure AWS Access
+ 
+The two 
+You need to set 
+
 ```sh
  $ export AWS_ACCESS_KEY_ID=yourAccessKey
  $ export AWS_SECRET_KEY=yourSecretKey
 ```
+
 '''Note''': You can find your account key and secret key on your AWS accounts [https://portal.aws.amazon.com/gp/aws/securityCredentials Security Credentials] page.
 
-The default PermGen size is too small for gradle with scala most of the time
+The default PermGen size is too small for Gradle with Scala most of the time
 also Edda stores all the AWS resources in memory so it can consume more memory that is typically allocated to Java, so increase the PermGen size and memory limits with this:
+
 ```sh
  $ export JAVA_OPTS="-XX:MaxPermSize=256M -Xmx1g"
 ```
+
 == Build Edda with Gradle ==
+
 ```sh
  $ git clone git://github.com/Netflix/edda.git
  Cloning into 'edda'...
