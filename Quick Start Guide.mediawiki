@@ -69,7 +69,7 @@ Build Edda:
  Total time: 58.437 secs
 ```
 
-=== Download and Start MongoDB ===
+== Download and Start MongoDB ==
 
 MongoDB is used for leader election in Edda clusters and storing a persistent copy of the crawl results.  Download a [http://www.mongodb.org/downloads MongoDB distribution].  The following examples will demonstrate installing and running MongoDB on a Mac OSX system, however the instructions should hold for other Unix systems.  Windows will be different.
 
