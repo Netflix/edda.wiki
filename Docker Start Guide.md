@@ -16,7 +16,7 @@ sudo docker run -d --name edda -v `pwd`/edda.properties:/tomcat/webapps/ROOT/edd
 sudo docker exec -it edda bash
 ```
 
-The minimal `edda.properties` template looks like this:
+The minimal `edda.properties` template is listed below.  The accessKey, secretKey and bucket configuration options should be replaced with appropriate values prior to copying the file into the container.
 
 ```
 edda.region=us-east-1
