@@ -7,7 +7,7 @@ The Edda container provides an `edda.properties` template that drops the default
 docker build -t netflixoss/edda $DOCKERFILE_HOME
 
 # interactive run command
-docker run --name edda -p ::8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:latest
+docker run --name edda -p :8080:8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:latest
 
 # detached run command
 docker run -d --name edda -v `pwd`/edda.properties:/tomcat/webapps/ROOT/edda.properties netflixoss/edda:latest
@@ -65,6 +65,12 @@ edda.s3current.locationPrefix=edda/s3current/dev
 
 See [[Configuration]] and [edda.properties](https://github.com/Netflix/edda/blob/master/src/main/resources/edda.properties) for details on additional configuration options that can be set.
 
+The Tomcat instance in the Edda container will run on port 8080 and this will be mapped to port 0.0.0.0:8080 on the host machine running the container.  Using this mapping, you can test Edda with a curl command to one of the endpoints.  If you use curl for testing, you will want to disable range queries by setting the globoff option.  See [[REST]] for more details on endpoints.
+
+```
+curl -g 'localhost:8080/api/v2/view/instances;_pp'
+```
+
 You can use the following `Vagrantfile` to stand up a virtual machine for testing the Docker container.
 
 ```
@@ -109,11 +115,3 @@ vagrant up
 vagrant ssh
 sudo docker ...
 ```
-
-To test a running an Edda container:
-
-```
-curl localhost:8080/api/v2/view/instances
-```
-
-See [[REST]] for more details on endpoints.
