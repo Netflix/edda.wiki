@@ -87,3 +87,10 @@ Vagrant.configure(2) do |config|
 end
 ```
 
+To use this Vagrantfile:
+
+```
+vagrant up
+vagrant ssh
+sudo docker ...
+```
