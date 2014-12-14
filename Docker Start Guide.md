@@ -48,6 +48,8 @@ edda.s3current.bucket=yourUniqueBucket
 edda.s3current.locationPrefix=edda/s3current/dev
 ```
 
+See [[Configuration]] and [edda.properties](https://github.com/Netflix/edda/blob/master/src/main/resources/edda.properties) for details on additional configuration options that can be set.
+
 You can use the following `Vagrantfile` to stand up a virtual machine for testing the Docker container.
 
 ```
