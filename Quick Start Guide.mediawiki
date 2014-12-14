@@ -1,18 +1,20 @@
 == Configure AWS Access ==
 
-You must configure credentials so that Edda can crawl AWS resources.  The best method for obtaining temporary keys is to create an EC2 instance and pull a copy of the rotating keys from the instance metadata. Alternatively, if you have keys allocated to a specific user, you can set them as environment variables or you can add them to the edda.properties file located at $TOMCAT_HOME/webapps/$EDDA_CONTEXT/WEB-INF/classes.
+You must configure credentials so that Edda can crawl AWS resources.  The best method for obtaining temporary keys for local use is to create an EC2 instance with an IAM role and pull a copy of the rotating keys from the instance metadata.  Once you have the keys, you can set them as environment variables:
 
 ```sh
  $ export AWS_ACCESS_KEY_ID=yourAccessKey
  $ export AWS_SECRET_KEY=yourSecretKey
 ```
 
+Or you can add them to the <tt>edda.properties</tt> file located at either <tt>$EDDA_HOME/src/main/resources/edda.properties</tt> or <tt>$TOMCAT_HOME/webapps/$EDDA_CONTEXT/WEB-INF/classes</tt>:
+
 ```sh
 edda.aws.accessKey=yourAccessKey
 edda.aws.secretKey=yourSecretKey
 ```
 
-You can create AWS accounts and allocate keys with the [https://console.aws.amazon.com/iam/home Identity and Access Management (IAM)] service.
+You can create AWS accounts, configure roles and allocate keys with the [https://console.aws.amazon.com/iam/home Identity and Access Management (IAM)] service.
 
 == Build Edda with Gradle ==
 
@@ -34,7 +36,7 @@ Clone the repository from GitHub:
  Resolving deltas: 100% (772/772), done.
 ```
 
-Run the build:
+Build Edda:
 
 ```
  $ ./gradlew build
@@ -67,53 +69,38 @@ Run the build:
  Total time: 58.437 secs
 ```
 
-== Method 1 - ==
-
-== Method 2 - MongoDB Storage ==
-
 === Download and Start MongoDB ===
 
-Pick Your MongoDB Distribution
-
-* OSX 64bit: <code>http://fastdl.mongodb.org/osx/mongodb-osx-x86_64-2.2.1.tgz</code>
-* Linux 32bit: <code>http://fastdl.mongodb.org/linux/mongodb-linux-i686-2.2.1.tgz</code>
-* Linux 64bit: <code>http://fastdl.mongodb.org/linux/mongodb-linux-x86_64-2.2.1.tgz</code>
-* Solaris 64bit: <code>http://fastdl.mongodb.org/sunos5/mongodb-sunos5-x86_64-2.2.1.tgz</code>
-
-The following examples will demonstrate installing and running on a Mac OSX system, however the instructions should hold for other Unix systems.  Windows should work, but the utilities will be different.
+MongoDB is used for leader election in Edda clusters and storing a persistent copy of the crawl results.  Download a [http://www.mongodb.org/downloads MongoDB distribution].  The following examples will demonstrate installing and running MongoDB on a Mac OSX system, however the instructions should hold for other Unix systems.  Windows will be different.
 
 ```sh
-; Download MongoDB
-The distribution for OSX is about 60M.
- $ curl http://fastdl.mongodb.org/osx/mongodb-osx-x86_64-2.2.1.tgz > mongodb.tgz
-
-; Extract MongoDB
-
+ $ curl -O http://fastdl.mongodb.org/osx/mongodb-osx-x86_64-2.2.1.tgz
  $ tar xzf mongodb.tgz
- 
-; Start MongoDB
-
  $ mkdir ./mongo-data
  $ nohup mongodb-*/bin/mongod --dbpath=./mongo-data >mongod.log 2>&1 &
 ```
+
 == Configure Edda ==
 
-The defaults should work for most simple cases.  If your primary AWS region is not '''us-east-1''' then you will need to change the '''edda.regions''' properties in the configuration file:
+The defaults should work for most simple cases.  If your primary AWS region is not <tt>us-west-1</tt> then you will need to change the <tt>edda.regions</tt> properties in the configuration file:
+
 ```sh
  $ vi ./src/main/resources/edda.properties
 ```
-'''Note''' to understand the various configuration options please read the [[Configuration]] page.
 
-== Start Edda with Gradle ==
+See the [[Configuration]] page for details on the various configuration options.
+
+== Run Edda with Gradle ==
+
 ```sh
  $ ./gradlew jettyRun
- ...
 ```
+
 You should see Edda Start up and start processing all the resources under your AWS account for the region you specified.  The output will be pretty verbose, it will log for each new record it sees, each record that is no longer active, and it will log unified diff output for all changes that are detected.  The first time Edda is run it can take several minutes to insert all of the AWS resources into MongoDB, depending on how many resources you have.
 
 == Test the Edda API ==
 
-In a different shell you can start playing with the [[REST]] APIs on your running Edda server.  Gradle starts a Jetty server on http://localhost:8080 and uses a server root of /edda for this application.  
+In a different shell, you can start playing with the [[REST]] APIs on your running Edda server.  Gradle starts a Jetty server on <tt>http://localhost:8080/edda</tt> for the application.
 
 Find out how many instances you have:
 
