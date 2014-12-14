@@ -10,7 +10,7 @@ docker build -t netflixoss/edda $DOCKERFILE_HOME
 docker run --name edda -p :8080:8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:latest
 
 # detached run command
-docker run -d --name edda -v `pwd`/edda.properties:/tomcat/webapps/ROOT/edda.properties netflixoss/edda:latest
+docker run -d --name edda -p :8080:8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/edda.properties netflixoss/edda:latest
 
 # view port mappings
 docker port edda
