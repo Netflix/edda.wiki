@@ -1,35 +1,42 @@
-# Configure AWS Access
- 
-The two 
-You need to set 
+== Configure AWS Access ==
+
+You must configure credentials so that Edda can crawl AWS resources.  The best method for obtaining temporary keys is to create an EC2 instance and pull a copy of the rotating keys from the instance metadata. Alternatively, if you have keys allocated to a specific user, you can set them as environment variables or you can add them to the edda.properties file located at $TOMCAT_HOME/webapps/$EDDA_CONTEXT/WEB-INF/classes.
 
 ```sh
  $ export AWS_ACCESS_KEY_ID=yourAccessKey
  $ export AWS_SECRET_KEY=yourSecretKey
 ```
 
-'''Note''': You can find your account key and secret key on your AWS accounts [https://portal.aws.amazon.com/gp/aws/securityCredentials Security Credentials] page.
-
-The default PermGen size is too small for Gradle with Scala most of the time
-also Edda stores all the AWS resources in memory so it can consume more memory that is typically allocated to Java, so increase the PermGen size and memory limits with this:
-
 ```sh
- $ export JAVA_OPTS="-XX:MaxPermSize=256M -Xmx1g"
+edda.aws.accessKey=yourAccessKey
+edda.aws.secretKey=yourSecretKey
 ```
+
+You can create AWS accounts and allocate keys with the [https://console.aws.amazon.com/iam/home Identity and Access Management (IAM)] service.
 
 == Build Edda with Gradle ==
 
+If you are using Java 7, then the default PermGen size is too small to compile Scala with Gradle and you need to increase it to 256M.  If you are using Java 8, then you do not need to configure additional PermGen space because this configuration is no longer supported on the newer JVM.
+
 ```sh
- $ git clone git://github.com/Netflix/edda.git
+ $ export JAVA_OPTS="-Xmx1g -XX:MaxPermSize=256M"
+```
+
+Clone the repository from GitHub:
+
+```sh
+ $ git clone https://github.com/Netflix/edda.git
  Cloning into 'edda'...
  remote: Counting objects: 1740, done.
  remote: Compressing objects: 100% (613/613), done.
  remote: Total 1740 (delta 772), reused 1619 (delta 651)
  Receiving objects: 100% (1740/1740), 358.40 KiB | 274 KiB/s, done.
  Resolving deltas: 100% (772/772), done.
- 
- $ cd edda
+```
 
+Run the build:
+
+```
  $ ./gradlew build
  Download https://github.com/Netflix-Skunkworks/build-repo/raw/master/releases/gradle-release/gradle-release/1.0-SNAPSHOT/gradle-release-1.0-SNAPSHOT.jar
  :compileJava UP-TO-DATE
@@ -59,7 +66,12 @@ also Edda stores all the AWS resources in memory so it can consume more memory t
  
  Total time: 58.437 secs
 ```
-== Download and Start MongoDB ==
+
+== Method 1 - ==
+
+== Method 2 - MongoDB Storage ==
+
+=== Download and Start MongoDB ===
 
 Pick Your MongoDB Distribution
 
@@ -99,16 +111,21 @@ The defaults should work for most simple cases.  If your primary AWS region is n
 ```
 You should see Edda Start up and start processing all the resources under your AWS account for the region you specified.  The output will be pretty verbose, it will log for each new record it sees, each record that is no longer active, and it will log unified diff output for all changes that are detected.  The first time Edda is run it can take several minutes to insert all of the AWS resources into MongoDB, depending on how many resources you have.
 
+== Test the Edda API ==
+
 In a different shell you can start playing with the [[REST]] APIs on your running Edda server.  Gradle starts a Jetty server on http://localhost:8080 and uses a server root of /edda for this application.  
 
 Find out how many instances you have:
+
 ```sh
  $ export EDDA=http://localhost:8080/edda/api/v2
  
  $ curl $EDDA/view/instances
  ["i-0123456789","i-012345678a","i-012345678b",...]
 ```
+
 Make the output easier to read with the pretty-printer:
+
 ```sh
  $ curl "$EDDA/view/instances;_pp"
  [
@@ -118,12 +135,16 @@ Make the output easier to read with the pretty-printer:
    ...
  ]
 ```
+
 Find an instance with a known publicIpAddress:
+
 ```sh
  $ curl "$EDDA/view/instances;publicIpAddress=1.2.3.4"
  ["i-012345678a"]
 ```
+
 See the details of that instance:
+
 ```sh
  $ curl "$EDDA/view/instances/i-012345678a;_pp"
  {
@@ -174,7 +195,9 @@ See the details of that instance:
    "vpcId": null
  }
 ```
+
 Use Field Selectors to pull out the instance state and privateIpAddress:
+
 ```sh
  $ curl "$EDDA/view/instances/i-012345678a;_pp:(state:(name),privateIpAddress)"
  {
@@ -184,7 +207,8 @@ Use Field Selectors to pull out the instance state and privateIpAddress:
     }
  }
 ```
+
 == Further Reading ==
 
-* Continue experimenting with the APIs and matrix arguments documented in [[REST|here]].
-* Configuration options can be found [[Configuration|here]]
+* Continue experimenting with the [[REST]] APIs and matrix arguments.
+* [[Configuration]] options are available to customize the Edda service.
