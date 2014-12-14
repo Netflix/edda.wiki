@@ -94,3 +94,11 @@ vagrant up
 vagrant ssh
 sudo docker ...
 ```
+
+To test a running an Edda container:
+
+```
+curl localhost:8080/api/v2/view/instances
+```
+
+See [[REST]] for more details on endpoints.
