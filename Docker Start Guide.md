@@ -48,3 +48,40 @@ edda.s3current.bucket=yourUniqueBucket
 edda.s3current.locationPrefix=edda/s3current/dev
 ```
 
+You can use the following `Vagrantfile` to stand up a virtual machine for testing the Docker container.
+
+```
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+$script = <<SCRIPT
+add-apt-repository ppa:webupd8team/java
+apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 36A1D7869245C8950F966E92D8576A8BA88D21E9
+echo deb https://get.docker.com/ubuntu docker main > /etc/apt/sources.list.d/docker.list
+apt-get update
+
+JAVA_VER=8
+echo oracle-java${JAVA_VER}-installer shared/accepted-oracle-license-v1-1 select true | sudo /usr/bin/debconf-set-selections
+apt-get install -y --force-yes --no-install-recommends oracle-java${JAVA_VER}-installer oracle-java${JAVA_VER}-set-default 2>/dev/null
+
+apt-get install -y git lxc-docker
+
+mkdir git
+pushd git
+git clone https://github.com/Netflix/edda.git
+git clone https://github.com/Netflix-Skunkworks/zerotodocker.git
+popd
+chown -R vagrant:vagrant git
+SCRIPT
+
+Vagrant.configure(2) do |config|
+  config.vm.box = "ubuntu/trusty64"
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "nflxoss_trusty64"
+    vb.memory = 4096
+    vb.cpus = 2
+  end
+  config.vm.provision "shell", inline: $script
+end
+```
+
