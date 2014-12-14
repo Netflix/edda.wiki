@@ -14,6 +14,17 @@ sudo docker run -d --name edda -v `pwd`/edda.properties:/tomcat/webapps/ROOT/edd
 
 # interactive bash shell
 sudo docker exec -it edda bash
+
+# explore running containers
+docker ps -a
+docker start $CONTAINER_NAME_OR_ID
+docker stop $CONTAINER_NAME_OR_ID
+docker rm $CONTAINER_NAME_OR_ID
+
+# explore container images
+docker images
+docker pull $IMAGE_NAME_OR_ID
+docker rmi $IMAGE_NAME_OR_ID
 ```
 
 The minimal `edda.properties` template is listed below.  The accessKey, secretKey and bucket configuration options should be replaced with appropriate values prior to copying the file into the container.
