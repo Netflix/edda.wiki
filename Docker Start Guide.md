@@ -12,7 +12,7 @@ docker run --name edda -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/cla
 # detached run command
 sudo docker run -d --name edda -v `pwd`/edda.properties:/tomcat/webapps/ROOT/edda.properties netflixoss/edda:latest
 
-# interactive bash shell
+# connect interactive bash shell to a container
 sudo docker exec -it edda bash
 
 # explore running containers
@@ -25,6 +25,7 @@ docker rm $CONTAINER_NAME_OR_ID
 docker images
 docker pull $IMAGE_NAME_OR_ID
 docker rmi $IMAGE_NAME_OR_ID
+docker rmi -f $IMAGE_NAME_OR_ID
 ```
 
 The minimal `edda.properties` template is listed below.  The accessKey, secretKey and bucket configuration options should be replaced with appropriate values prior to copying the file into the container.
