@@ -42,7 +42,7 @@ docker rmi -f $IMAGE_NAME_OR_ID
 The minimal `edda.properties` template is listed below.  The accessKey, secretKey and bucket configuration options should be replaced with appropriate values prior to copying the file into the container.
 
 ```
- #-- change these properties --------------------------------------------
+#-- change these properties ---------------------------------------------
 edda.region=us-east-1
 edda.aws.accessKey=yourAccessKey
 edda.aws.secretKey=yourSecretKey
