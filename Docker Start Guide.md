@@ -46,7 +46,7 @@ edda.collection.refresh=120000
 
 edda.bean.argPattern=[^a-zA-Z0-9_]
 
-edda.datastore.class=IGNORE
+edda.datastore.class=
 edda.elector.class=com.netflix.edda.aws.DynamoDBElector
 edda.elector.dynamodb.account=
 edda.elector.dynamodb.leaderTimeout=60000
