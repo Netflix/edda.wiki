@@ -12,13 +12,15 @@ docker build -t netflixoss/edda $DOCKERFILE_HOME
 docker run \
   --name edda \
   -p 8080:8080 \
-  -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:2.1
+  -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties \
+  netflixoss/edda:2.1
 
 # detached run command
 docker run -d \
   --name edda \
   -p 8080:8080 \
-  -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:2.1
+  -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties \
+  netflixoss/edda:2.1
 
 # view port mappings
 docker port edda
@@ -140,7 +142,8 @@ $(boot2docker shellinit)
 docker run \
   --name edda \
   -p 8080:8080 \
-  -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:2.1
+  -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties \
+  netflixoss/edda:2.1
 
 curl -g 'localhost:8080/api/v2/view/instances;_pp'
 ```
