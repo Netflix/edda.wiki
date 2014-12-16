@@ -1,16 +1,24 @@
+## Introduction
+
 The [Zero to Docker](https://github.com/Netflix-Skunkworks/zerotodocker) project tracks the Dockerfiles used to create official Netflix OSS containers on [Docker Hub](https://registry.hub.docker.com/repos/netflixoss/).
 
-The Edda container provides an `edda.properties` template that drops the default MongoDB configuration in favor of using DynamoDB for leader election and S3 for persistent storage of the crawl results.  The launch technique for this container allows for the injection of AWS keys through the template file for non-production testing purposes, although using on-instance keys from an IAM role would be more secure.
+The [Edda container](https://github.com/Netflix-Skunkworks/zerotodocker/wiki/Edda) provides an `edda.properties` template that drops the default MongoDB configuration in favor of using DynamoDB for leader election and S3 for persistent storage of the crawl results.  The launch technique for this container allows for the injection of AWS keys through the template file for non-production testing purposes, although using on-instance keys from an IAM role is more secure.
 
 ```
 # build command
 docker build -t netflixoss/edda $DOCKERFILE_HOME
 
 # interactive run command
-docker run --name edda -p :8080:8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:2.1
+docker run \
+  --name edda \
+  -p 8080:8080 \
+  -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:2.1
 
 # detached run command
-docker run -d --name edda -p :8080:8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/edda.properties netflixoss/edda:2.1
+docker run -d \
+  --name edda \
+  -p 8080:8080 \
+  -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:2.1
 
 # view port mappings
 docker port edda
@@ -34,10 +42,12 @@ docker rmi -f $IMAGE_NAME_OR_ID
 The minimal `edda.properties` template is listed below.  The accessKey, secretKey and bucket configuration options should be replaced with appropriate values prior to copying the file into the container.
 
 ```
+ #-- change these properties --------------------------------------------
 edda.region=us-east-1
-
 edda.aws.accessKey=yourAccessKey
 edda.aws.secretKey=yourSecretKey
+edda.s3current.bucket=yourBucket
+#------------------------------------------------------------------------
 
 edda.collection.aws.stacks.refresh=3600000
 edda.collection.cache.refresh=30000
@@ -59,7 +69,6 @@ edda.s3current.account=
 edda.s3current.table=edda-s3current-collection-index-dev
 edda.s3current.readCapacity=10
 edda.s3current.writeCapacity=1
-edda.s3current.bucket=yourUniqueBucket
 edda.s3current.locationPrefix=edda/s3current/dev
 ```
 
@@ -71,7 +80,12 @@ The Tomcat instance in the Edda container will run on port 8080 and this will be
 curl -g 'localhost:8080/api/v2/view/instances;_pp'
 ```
 
-You can use the following `Vagrantfile` to stand up a virtual machine for testing the Docker container.
+## Testing with Vagrant
+
+The [Vagrant](https://www.vagrantup.com/) project leverages [Virtual Box](https://www.virtualbox.org/) and published guest boxes to automate the provisioning of 
+
+
+You can use the following `Vagrantfile` to stand up a [ for testing the Docker container.
 
 ```
 # -*- mode: ruby -*-
@@ -108,10 +122,28 @@ Vagrant.configure(2) do |config|
 end
 ```
 
-To use this Vagrantfile:
+To use this `Vagrantfile`:
 
 ```
 vagrant up
 vagrant ssh
 sudo docker ...
+```
+
+## Testing with Boot2Docker
+
+The [Boot2Docker](http://boot2docker.io/) project leverages [Virtual Box](https://www.virtualbox.org/) and [Tiny Core Linux](http://distro.ibiblio.org/tinycorelinux/) to provide a thin execution environment for Docker containers.  To allow access to the Edda container in the VM from your terminal, you need to configure a [port forwarding rule](https://github.com/docker/docker/issues/4007) on the Virtual Box guest.
+
+```
+boot2docker init
+VBoxManage modifyvm "boot2docker-vm" --natpf1 "tcp-port8080,tcp,,8080,,8080"
+boot2docker up
+$(boot2docker shellinit)
+
+docker run \
+  --name edda \
+  -p 8080:8080 \
+  -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:2.1
+
+curl -g 'localhost:8080/api/v2/view/instances;_pp'
 ```
