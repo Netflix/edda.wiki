@@ -84,7 +84,7 @@ curl -g 'localhost:8080/api/v2/view/instances;_pp'
 
 ## Testing with Vagrant
 
-The [Vagrant](https://www.vagrantup.com/) project leverages [Virtual Box](https://www.virtualbox.org/) and published guest boxes to automate the provisioning of virtual machines on your local workstation.  You can use the following `Vagrantfile` to stand up an environment for testing the Docker container.
+The [Vagrant](https://www.vagrantup.com/) project leverages [Virtual Box](https://www.virtualbox.org/) and [published guest boxes](https://vagrantcloud.com/boxes/search) to automate the provisioning of virtual machines on your local workstation.  You can use the following `Vagrantfile` to stand up an environment for testing the Docker container.
 
 ```
 # -*- mode: ruby -*-
