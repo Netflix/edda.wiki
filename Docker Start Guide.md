@@ -7,10 +7,10 @@ The Edda container provides an `edda.properties` template that drops the default
 docker build -t netflixoss/edda $DOCKERFILE_HOME
 
 # interactive run command
-docker run --name edda -p :8080:8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:latest
+docker run --name edda -p :8080:8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/WEB-INF/classes/edda.properties netflixoss/edda:2.1
 
 # detached run command
-docker run -d --name edda -p :8080:8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/edda.properties netflixoss/edda:latest
+docker run -d --name edda -p :8080:8080 -v `pwd`/edda.properties:/tomcat/webapps/ROOT/edda.properties netflixoss/edda:2.1
 
 # view port mappings
 docker port edda
