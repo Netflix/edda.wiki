@@ -631,7 +631,7 @@ List all known ASG names
  
 ; GET single resource
 ```
- GET /edda/api/v2/aws/autoScaleGroups/app1-v123
+ GET /edda/api/v2/aws/autoScalingGroups/app1-v123
  
  HTTP/1.1 200 OK
  Content-Type: application/json
