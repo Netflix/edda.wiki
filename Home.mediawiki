@@ -1,1 +1,1 @@
-See [Edda Docs](https://netflix.github.io/edda/).
+See https://netflix.github.io/edda/.
